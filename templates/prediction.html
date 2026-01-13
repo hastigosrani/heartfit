@@ -1,0 +1,153 @@
+{% extends "base.html" %}
+
+{% block title %}Prediction - Heart Disease Risk{% endblock %}
+
+{% block content %}
+<section class="prediction-section">
+    <div class="container-small">
+        <div class="page-header">
+            <h1>Heart Disease Risk Assessment</h1>
+            <p>Enter your health information below for personalized risk prediction</p>
+        </div>
+
+        {% if prediction %}
+        <div class="result-card {% if 'High Risk' in prediction %}result-high{% else %}result-low{% endif %}">
+            <div class="result-icon">
+                {% if 'High Risk' in prediction %}
+                ⚠️
+                {% else %}
+                ✅
+                {% endif %}
+            </div>
+            <h2>{{ prediction }}</h2>
+            {% if 'High Risk' in prediction %}
+            <p class="result-message">Please consult a healthcare professional for a comprehensive evaluation.</p>
+            {% else %}
+            <p class="result-message">Great! Continue maintaining a healthy lifestyle.</p>
+            {% endif %}
+            <a href="/prediction" class="btn btn-secondary">Test Again</a>
+        </div>
+        {% endif %}
+
+        <form method="POST" action="/prediction" class="prediction-form">
+            <!-- Personal Information -->
+            <div class="form-section">
+                <h3 class="form-section-title">Personal Information</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="age">Age (years)</label>
+                        <input type="number" id="age" name="age" required min="1" max="120" step="1">
+                    </div>
+                    <div class="form-group">
+                        <label for="gender">Gender</label>
+                        <select id="gender" name="gender" required>
+                            <option value="">Select</option>
+                            <option value="1">Female</option>
+                            <option value="2">Male</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Physical Measurements -->
+            <div class="form-section">
+                <h3 class="form-section-title">Physical Measurements</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="height">Height (cm)</label>
+                        <input type="number" id="height" name="height" required min="100" max="250" step="0.1">
+                    </div>
+                    <div class="form-group">
+                        <label for="weight">Weight (kg)</label>
+                        <input type="number" id="weight" name="weight" required min="20" max="300" step="0.1">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Blood Pressure -->
+            <div class="form-section">
+                <h3 class="form-section-title">Blood Pressure</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="ap_hi">Systolic (mmHg)</label>
+                        <input type="number" id="ap_hi" name="ap_hi" required min="80" max="250" step="1">
+                        <small>Upper number</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="ap_lo">Diastolic (mmHg)</label>
+                        <input type="number" id="ap_lo" name="ap_lo" required min="40" max="150" step="1">
+                        <small>Lower number</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Clinical Indicators -->
+            <div class="form-section">
+                <h3 class="form-section-title">Clinical Indicators</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="cholesterol">Cholesterol Level</label>
+                        <select id="cholesterol" name="cholesterol" required>
+                            <option value="">Select</option>
+                            <option value="1">Normal</option>
+                            <option value="2">Above Normal</option>
+                            <option value="3">Well Above Normal</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="gluc">Glucose Level</label>
+                        <select id="gluc" name="gluc" required>
+                            <option value="">Select</option>
+                            <option value="1">Normal</option>
+                            <option value="2">Above Normal</option>
+                            <option value="3">Well Above Normal</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lifestyle Factors -->
+            <div class="form-section">
+                <h3 class="form-section-title">Lifestyle Factors</h3>
+                <div class="checkbox-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="smoke" value="1">
+                        <span>I smoke</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="alco" value="1">
+                        <span>I consume alcohol</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="active" value="1">
+                        <span>I am physically active</span>
+                    </label>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-large">Get Prediction</button>
+        </form>
+
+        <div class="disclaimer-box">
+            <strong>⚕️ Medical Disclaimer:</strong> This tool is for educational purposes only and should not replace professional medical advice. Always consult with a qualified healthcare provider.
+        </div>
+    </div>
+</section>
+
+<script>
+// Handle checkbox values
+document.querySelector('.prediction-form').addEventListener('submit', function(e) {
+    const checkboxes = ['smoke', 'alco', 'active'];
+    checkboxes.forEach(name => {
+        const checkbox = document.querySelector(`input[name="${name}"]`);
+        if (!checkbox.checked) {
+            const hidden = document.createElement('input');
+            hidden.type = 'hidden';
+            hidden.name = name;
+            hidden.value = '0';
+            this.appendChild(hidden);
+        }
+    });
+});
+</script>
+{% endblock %}

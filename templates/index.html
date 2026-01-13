@@ -1,0 +1,123 @@
+ {% extends "base.html" %}
+
+{% block title %}Home - Heart Disease Prediction{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-content">
+        <h1 class="hero-title">Heart Disease <span class="gradient-text">Risk Predictor</span></h1>
+        <p class="hero-subtitle">Advanced ML-powered cardiovascular risk assessment using XGBoost algorithm</p>
+        <div class="hero-buttons">
+            <a href="/prediction" class="btn btn-primary">Get Prediction</a>
+            <a href="/analytics" class="btn btn-secondary">View Analytics</a>
+        </div>
+    </div>
+    <div class="ecg-wrapper">
+  <svg viewBox="0 0 600 100" class="ecg">
+    <polyline
+      points="
+        0,50
+        50,50
+        70,50
+        80,20
+        90,80
+        100,50
+        160,50
+        180,50
+        190,30
+        200,70
+        210,50
+        260,50
+        600,50
+      "
+      class="ecg-line"
+    />
+  </svg>
+</div>
+</section>
+
+<!-- Features Section -->
+<section class="features">
+    <div class="container">
+        <h2 class="section-title">Why Choose HeartFit?</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🎯</div>
+                <h3>High Accuracy</h3>
+                <p>XGBoost model trained on 70,000 medical records with rigorous data preprocessing</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>Instant Results</h3>
+                <p>Get your cardiovascular risk assessment in seconds with real-time prediction</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>Data-Driven</h3>
+                <p>Comprehensive analytics based on extensive cardiovascular health research</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔒</div>
+                <h3>Privacy First</h3>
+                <p>Your health data is processed securely and never stored or shared</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Section -->
+<section class="stats-section">
+    <div class="container">
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number">68,000+</div>
+                <div class="stat-label">Training Records</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">12</div>
+                <div class="stat-label">Key Features</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">74%</div>
+                <div class="stat-label">Accuracy Rate</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How It Works -->
+<section class="how-it-works">
+    <div class="container">
+        <h2 class="section-title">How It Works</h2>
+        <div class="steps-grid">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h3>Enter Your Data</h3>
+                <p>Provide basic health metrics like age, blood pressure, cholesterol, and lifestyle factors</p>
+            </div>
+            <div class="step-arrow">→</div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <h3>AI Analysis</h3>
+                <p>Our XGBoost model analyzes your data using patterns from thousands of cases</p>
+            </div>
+            <div class="step-arrow">→</div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <h3>Get Results</h3>
+                <p>Receive instant risk assessment with actionable insights</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section">
+    <div class="cta-content">
+        <h2>Ready to Check Your Heart Health?</h2>
+        <p>Take the first step towards better cardiovascular wellness</p>
+        <a href="/prediction" class="btn btn-primary btn-large">Start Prediction Now</a>
+    </div>
+</section>
+{% endblock %}

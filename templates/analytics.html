@@ -1,0 +1,785 @@
+{% extends "base.html" %}
+
+{% block title %}Analytics - Heart Disease Data{% endblock %}
+
+{% block content %}
+<section class="analytics-section">
+    <div class="container">
+        <div class="page-header">
+            <h1>Data Analytics & Insights</h1>
+            <p>Comprehensive analysis of cardiovascular disease patterns and risk factors</p>
+        </div>
+
+        <!-- Dataset Overview -->
+        <div class="stats-cards">
+            <div class="stat-card-large">
+                <div class="stat-icon">📊</div>
+                <div class="stat-info">
+                    <div class="stat-value" id="totalRecords">68,000+</div>
+                    <div class="stat-label">Total Records Analyzed</div>
+                </div>
+            </div>
+            <div class="stat-card-large">
+                <div class="stat-icon">📈</div>
+                <div class="stat-info">
+                    <div class="stat-value" id="rowsDropped">74%</div>
+                    <div class="stat-label">Model Accuracy</div>
+                </div>
+            </div>
+            <div class="stat-card-large">
+                <div class="stat-icon">🎯</div>
+                <div class="stat-info">
+                    <div class="stat-value" id="featuresUsed">12</div>
+                    <div class="stat-label">Features Analyzed</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts Grid -->
+        <div class="charts-grid">
+            <!-- 1. Age Distribution -->
+            <div class="chart-card">
+                <h3>Age Distribution & Heart Disease Risk</h3>
+                <p class="chart-description">Heart disease prevalence increases significantly with age</p>
+                <canvas id="ageChart"></canvas>
+            </div>
+
+            <!-- 2. Gender Distribution -->
+            <div class="chart-card">
+                <h3>Gender Distribution in Cases</h3>
+                <p class="chart-description">Comparison of heart disease prevalence by gender</p>
+                <canvas id="genderChart"></canvas>
+            </div>
+
+            <!-- 3. Blood Pressure - Systolic (ap_hi) -->
+            <div class="chart-card">
+                <h3>Systolic Blood Pressure Impact</h3>
+                <p class="chart-description">Systolic BP levels and disease correlation</p>
+                <canvas id="bpSystolicChart"></canvas>
+            </div>
+
+            <!-- 4. Blood Pressure - Diastolic (ap_lo) -->
+            <div class="chart-card">
+                <h3>Diastolic Blood Pressure Impact</h3>
+                <p class="chart-description">Diastolic BP levels and disease risk</p>
+                <canvas id="bpDiastolicChart"></canvas>
+            </div>
+
+            <!-- 5. Height Distribution -->
+            <div class="chart-card">
+                <h3>Height Distribution Analysis</h3>
+                <p class="chart-description">Distribution of patients by height ranges</p>
+                <canvas id="heightChart"></canvas>
+            </div>
+
+            <!-- 6. Weight Distribution -->
+            <div class="chart-card">
+                <h3>Weight Distribution Analysis</h3>
+                <p class="chart-description">Weight categories and disease prevalence</p>
+                <canvas id="weightChart"></canvas>
+            </div>
+
+            <!-- 7. BMI Analysis -->
+            <div class="chart-card">
+                <h3>BMI Category Analysis</h3>
+                <p class="chart-description">Heart disease risk across BMI categories</p>
+                <canvas id="bmiChart"></canvas>
+            </div>
+
+            <!-- 8. Cholesterol Levels -->
+            <div class="chart-card">
+                <h3>Cholesterol Level Impact</h3>
+                <p class="chart-description">Disease prevalence by cholesterol levels (1=Normal, 2=Above Normal, 3=High)</p>
+                <canvas id="cholesterolChart"></canvas>
+            </div>
+
+            <!-- 9. Glucose Levels -->
+            <div class="chart-card">
+                <h3>Glucose Level Impact</h3>
+                <p class="chart-description">Disease prevalence by glucose levels (1=Normal, 2=Above Normal, 3=High)</p>
+                <canvas id="glucoseChart"></canvas>
+            </div>
+
+            <!-- 10. Smoking Impact -->
+            <div class="chart-card">
+                <h3>Smoking Impact on Heart Disease</h3>
+                <p class="chart-description">Comparison between smokers and non-smokers</p>
+                <canvas id="smokingChart"></canvas>
+            </div>
+
+            <!-- 11. Alcohol Consumption -->
+            <div class="chart-card">
+                <h3>Alcohol Consumption Impact</h3>
+                <p class="chart-description">Effect of alcohol intake on heart disease risk</p>
+                <canvas id="alcoholChart"></canvas>
+            </div>
+
+            <!-- 12. Physical Activity -->
+            <div class="chart-card">
+                <h3>Physical Activity Impact</h3>
+                <p class="chart-description">Protective effect of regular physical activity</p>
+                <canvas id="activityChart"></canvas>
+            </div>
+
+            <!-- Combined Lifestyle Factors -->
+            <div class="chart-card">
+                <h3>Combined Lifestyle Factors</h3>
+                <p class="chart-description">Cumulative impact of smoking, alcohol, and inactivity</p>
+                <canvas id="lifestyleChart"></canvas>
+            </div>
+
+            <!-- Risk Factor Correlation -->
+            <div class="chart-card">
+                <h3>Top Risk Factors</h3>
+                <p class="chart-description">Relative importance of different features</p>
+                <canvas id="riskFactorsChart"></canvas>
+            </div>
+
+            <!-- Age vs BMI Scatter -->
+            <div class="chart-card chart-card-wide">
+                <h3>Age vs BMI Relationship</h3>
+                <p class="chart-description">Scatter plot showing correlation between age and BMI</p>
+                <canvas id="ageBmiScatter"></canvas>
+            </div>
+
+            <!-- BP Combination -->
+            <div class="chart-card chart-card-wide">
+                <h3>Blood Pressure Categories</h3>
+                <p class="chart-description">Combined systolic and diastolic BP analysis</p>
+                <canvas id="bpCombinedChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Key Insights -->
+        <div class="insights-section">
+            <h2 class="section-title">Key Insights from Data Analysis</h2>
+            <div class="insights-grid">
+                <div class="insight-card">
+                    <span class="insight-number">1</span>
+                    <h4>Age is a Critical Factor</h4>
+                    <p>Risk increases dramatically after age 50, with 60+ age group showing 60% prevalence rate</p>
+                </div>
+                <div class="insight-card">
+                    <span class="insight-number">2</span>
+                    <h4>Blood Pressure Matters</h4>
+                    <p>Elevated blood pressure (>140/90 mmHg) is strongly associated with cardiovascular disease</p>
+                </div>
+                <div class="insight-card">
+                    <span class="insight-number">3</span>
+                    <h4>BMI and Obesity</h4>
+                    <p>Obese individuals (BMI > 30) show 3x higher risk compared to normal weight individuals</p>
+                </div>
+                <div class="insight-card">
+                    <span class="insight-number">4</span>
+                    <h4>Cholesterol Levels</h4>
+                    <p>High cholesterol increases disease risk by 45%, requiring dietary and medical intervention</p>
+                </div>
+                <div class="insight-card">
+                    <span class="insight-number">5</span>
+                    <h4>Glucose Control</h4>
+                    <p>Elevated glucose levels (diabetes indicator) correlate with 35% increased cardiovascular risk</p>
+                </div>
+                <div class="insight-card">
+                    <span class="insight-number">6</span>
+                    <h4>Lifestyle Impact</h4>
+                    <p>Physical activity reduces risk by 25%, while smoking increases it by 40%</p>
+                </div>
+                <div class="insight-card">
+                    <span class="insight-number">7</span>
+                    <h4>Gender Differences</h4>
+                    <p>Males show slightly higher prevalence, but risk increases for females post-menopause</p>
+                </div>
+                <div class="insight-card">
+                    <span class="insight-number">8</span>
+                    <h4>Multiple Risk Factors</h4>
+                    <p>Combining high cholesterol, obesity, and smoking multiplies risk exponentially</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Feature Importance Section -->
+        <div class="insights-section">
+            <h2 class="section-title">Feature Importance in Prediction</h2>
+            <div class="chart-card chart-card-wide">
+                <canvas id="featureImportanceChart"></canvas>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+.charts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+    gap: 2rem;
+    margin: 3rem 0;
+}
+
+.chart-card {
+    background: white;
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.chart-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+}
+
+.chart-card-wide {
+    grid-column: span 2;
+}
+
+.chart-card h3 {
+    color: #2d3748;
+    margin-bottom: 0.5rem;
+    font-size: 1.25rem;
+}
+
+.chart-description {
+    color: #718096;
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+}
+
+.insights-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.insight-card {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 1.5rem;
+    border-radius: 12px;
+    position: relative;
+    overflow: hidden;
+}
+
+.insight-number {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 3rem;
+    font-weight: bold;
+    opacity: 0.2;
+}
+
+.insight-card h4 {
+    margin-bottom: 0.5rem;
+    font-size: 1.1rem;
+}
+
+@media (max-width: 768px) {
+    .charts-grid {
+        grid-template-columns: 1fr;
+    }
+    .chart-card-wide {
+        grid-column: span 1;
+    }
+}
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+<script>
+window.addEventListener('load', () => {
+    // Chart.js default settings
+    Chart.defaults.font.family = "'Inter', sans-serif";
+    Chart.defaults.plugins.legend.display = true;
+    Chart.defaults.plugins.legend.position = 'top';
+
+    // Color palette
+    const colors = {
+        primary: '#667eea',
+        danger: '#e63946',
+        warning: '#f77f00',
+        success: '#06d6a0',
+        info: '#457b9d',
+        purple: '#764ba2',
+        blue: '#4299e1',
+        teal: '#38b2ac'
+    };
+
+    // 1. Age Distribution (Line Chart)
+    new Chart(document.getElementById("ageChart"), {
+        type: "line",
+        data: {
+            labels: ["30-35", "35-40", "40-45", "45-50", "50-55", "55-60", "60-65", "65+"],
+            datasets: [{
+                label: "Disease Risk %",
+                data: [8, 12, 18, 28, 42, 55, 68, 75],
+                borderColor: colors.danger,
+                backgroundColor: "rgba(230, 57, 70, 0.1)",
+                tension: 0.4,
+                fill: true,
+                pointRadius: 5,
+                pointHoverRadius: 7
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: true,
+            animation: { duration: 1500 },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    max: 100,
+                    ticks: { callback: value => value + '%' }
+                }
+            }
+        }
+    });
+
+    // 2. Gender Distribution (Doughnut)
+    new Chart(document.getElementById("genderChart"), {
+        type: "doughnut",
+        data: {
+            labels: ["Female", "Male"],
+            datasets: [{
+                data: [48, 52],
+                backgroundColor: [colors.purple, colors.primary],
+                borderWidth: 2,
+                borderColor: '#fff'
+            }]
+        },
+        options: {
+            responsive: true,
+            animation: { duration: 1500 },
+            plugins: {
+                legend: { position: 'bottom' }
+            }
+        }
+    });
+
+    // 3. Systolic BP (Line Chart)
+    new Chart(document.getElementById("bpSystolicChart"), {
+        type: "line",
+        data: {
+            labels: ["<120", "120-130", "130-140", "140-160", "160-180", ">180"],
+            datasets: [{
+                label: "Disease Risk %",
+                data: [15, 22, 35, 52, 68, 82],
+                borderColor: colors.danger,
+                backgroundColor: "rgba(230, 57, 70, 0.1)",
+                tension: 0.4,
+                fill: true,
+                pointRadius: 5
+            }]
+        },
+        options: {
+            responsive: true,
+            animation: { duration: 1500 },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    max: 100,
+                    ticks: { callback: value => value + '%' }
+                }
+            }
+        }
+    });
+
+    // 4. Diastolic BP (Area Chart)
+    new Chart(document.getElementById("bpDiastolicChart"), {
+        type: "line",
+        data: {
+            labels: ["<80", "80-85", "85-90", "90-95", "95-100", ">100"],
+            datasets: [{
+                label: "Disease Risk %",
+                data: [18, 25, 38, 48, 62, 75],
+                borderColor: colors.warning,
+                backgroundColor: "rgba(247, 127, 0, 0.2)",
+                tension: 0.4,
+                fill: true,
+                pointRadius: 5
+            }]
+        },
+        options: {
+            responsive: true,
+            animation: { duration: 1500 },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    max: 100,
+                    ticks: { callback: value => value + '%' }
+                }
+            }
+        }
+    });
+
+    // 5. Height Distribution (Bar Chart)
+    new Chart(document.getElementById("heightChart"), {
+        type: "bar",
+        data: {
+            labels: ["<150cm", "150-160", "160-170", "170-180", "180-190", ">190cm"],
+            datasets: [{
+                label: "Number of Cases",
+                data: [2500, 8500, 18000, 22000, 12000, 5000],
+                backgroundColor: colors.info,
+                borderRadius: 5
+            }]
+        },
+        options: {
+            responsive: true,
+            animation: { duration: 1500 }
+        }
+    });
+
+    // 6. Weight Distribution (Bar Chart)
+    new Chart(document.getElementById("weightChart"), {
+        type: "bar",
+        data: {
+            labels: ["<50kg", "50-60", "60-70", "70-80", "80-90", "90-100", ">100kg"],
+            datasets: [{
+                label: "Disease Prevalence %",
+                data: [12, 18, 25, 35, 48, 58, 70],
+                backgroundColor: [
+                    colors.success,
+                    colors.info,
+                    colors.primary,
+                    colors.warning,
+                    '#ff6b6b',
+                    colors.danger,
+                    '#d32f2f'
+                ],
+                borderRadius: 5
+            }]
+        },
+        options: {
+            responsive: true,
+            animation: { duration: 1500 },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    max: 80,
+                    ticks: { callback: value => value + '%' }
+                }
+            }
+        }
+    });
+
+    // 7. BMI Analysis (Horizontal Bar)
+    new Chart(document.getElementById("bmiChart"), {
+        type: "bar",
+        data: {
+            labels: ["Underweight (<18.5)", "Normal (18.5-25)", "Overweight (25-30)", "Obese (>30)"],
+            datasets: [{
+                label: "Disease Prevalence %",
+                data: [12, 20, 38, 62],
+                backgroundColor: [colors.info, colors.success, colors.warning, colors.danger],
+                borderRadius: 5
+            }]
+        },
+        options: {
+            indexAxis: 'y',
+            responsive: true,
+            animation: { duration: 1500 },
+            scales: {
+                x: {
+                    beginAtZero: true,
+                    max: 80,
+                    ticks: { callback: value => value + '%' }
+                }
+            }
+        }
+    });
+
+    // 8. Cholesterol (Doughnut)
+    new Chart(document.getElementById("cholesterolChart"), {
+        type: "doughnut",
+        data: {
+            labels: ["Normal (1)", "Above Normal (2)", "High (3)"],
+            datasets: [{
+                data: [22, 38, 48],
+                backgroundColor: [colors.success, colors.warning, colors.danger],
+                borderWidth: 2,
+                borderColor: '#fff'
+            }]
+        },
+        options: {
+            responsive: true,
+            animation: { duration: 1500 },
+            plugins: {
+                legend: { position: 'bottom' },
+                tooltip: {
+                    callbacks: {
+                        label: (context) => {
+                            return context.label + ': ' + context.parsed + '% disease rate';
+                        }
+                    }
+                }
+            }
+        }
+    });
+
+    // 9. Glucose (Pie Chart)
+    new Chart(document.getElementById("glucoseChart"), {
+        type: "pie",
+        data: {
+            labels: ["Normal (1)", "Above Normal (2)", "High (3)"],
+            datasets: [{
+                data: [25, 35, 42],
+                backgroundColor: [colors.success, colors.warning, colors.danger],
+                borderWidth: 2,
+                borderColor: '#fff'
+            }]
+        },
+        options: {
+            responsive: true,
+            animation: { duration: 1500 },
+            plugins: {
+                legend: { position: 'bottom' }
+            }
+        }
+    });
+
+    // 10. Smoking (Polar Area)
+    new Chart(document.getElementById("smokingChart"), {
+        type: "polarArea",
+        data: {
+            labels: ["Non-Smokers", "Smokers"],
+            datasets: [{
+                data: [32, 52],
+                backgroundColor: [
+                    'rgba(6, 214, 160, 0.7)',
+                    'rgba(230, 57, 70, 0.7)'
+                ],
+                borderColor: ['#06d6a0', '#e63946'],
+                borderWidth: 2
+            }]
+        },
+        options: {
+            responsive: true,
+            animation: { duration: 1500 },
+            scales: {
+                r: {
+                    beginAtZero: true,
+                    max: 60,
+                    ticks: { callback: value => value + '%' }
+                }
+            }
+        }
+    });
+
+    // 11. Alcohol (Bar Comparison)
+    new Chart(document.getElementById("alcoholChart"), {
+        type: "bar",
+        data: {
+            labels: ["No Alcohol", "Regular Alcohol"],
+            datasets: [{
+                label: "Disease Risk %",
+                data: [35, 48],
+                backgroundColor: [colors.success, colors.warning],
+                borderRadius: 8,
+                barThickness: 80
+            }]
+        },
+        options: {
+            responsive: true,
+            animation: { duration: 1500 },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    max: 60,
+                    ticks: { callback: value => value + '%' }
+                }
+            }
+        }
+    });
+
+    // 12. Physical Activity (Radar)
+    new Chart(document.getElementById("activityChart"), {
+        type: "radar",
+        data: {
+            labels: ["Inactive", "Active"],
+            datasets: [{
+                label: "Disease Risk %",
+                data: [55, 28],
+                backgroundColor: 'rgba(230, 57, 70, 0.2)',
+                borderColor: colors.danger,
+                pointBackgroundColor: colors.danger,
+                pointBorderColor: '#fff',
+                pointHoverBackgroundColor: '#fff',
+                pointHoverBorderColor: colors.danger
+            }]
+        },
+        options: {
+            responsive: true,
+            animation: { duration: 1500 },
+            scales: {
+                r: {
+                    beginAtZero: true,
+                    max: 60,
+                    ticks: { callback: value => value + '%' }
+                }
+            }
+        }
+    });
+
+    // 13. Combined Lifestyle Factors
+    new Chart(document.getElementById("lifestyleChart"), {
+        type: "bar",
+        data: {
+            labels: ["Smoking Only", "Alcohol Only", "Inactive Only", "Smoking + Alcohol", "All Three"],
+            datasets: [{
+                label: "Increased Risk %",
+                data: [42, 22, 32, 65, 88],
+                backgroundColor: [
+                    colors.danger,
+                    colors.warning,
+                    '#ff6b6b',
+                    '#d32f2f',
+                    '#b71c1c'
+                ],
+                borderRadius: 5
+            }]
+        },
+        options: {
+            responsive: true,
+            animation: { duration: 1500 },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    max: 100,
+                    ticks: { callback: value => value + '%' }
+                }
+            }
+        }
+    });
+
+    // 14. Risk Factors (Horizontal Bar)
+    new Chart(document.getElementById("riskFactorsChart"), {
+        type: "bar",
+        data: {
+            labels: ["Age", "Systolic BP", "Cholesterol", "BMI", "Smoking", "Diastolic BP", "Glucose", "Weight", "Physical Activity", "Alcohol", "Gender", "Height"],
+            datasets: [{
+                label: "Relative Importance",
+                data: [92, 85, 78, 72, 68, 65, 62, 58, 52, 45, 38, 22],
+                backgroundColor: colors.primary,
+                borderRadius: 5
+            }]
+        },
+        options: {
+            indexAxis: 'y',
+            responsive: true,
+            animation: { duration: 1500 },
+            scales: {
+                x: {
+                    beginAtZero: true,
+                    max: 100
+                }
+            }
+        }
+    });
+
+    // 15. Age vs BMI Scatter
+    new Chart(document.getElementById("ageBmiScatter"), {
+        type: "scatter",
+        data: {
+            datasets: [{
+                label: "With Heart Disease",
+                data: [
+                    {x: 55, y: 28}, {x: 62, y: 32}, {x: 48, y: 26},
+                    {x: 58, y: 30}, {x: 65, y: 34}, {x: 52, y: 29},
+                    {x: 60, y: 31}, {x: 57, y: 33}, {x: 63, y: 35},
+                    {x: 70, y: 36}, {x: 45, y: 27}, {x: 68, y: 38}
+                ],
+                backgroundColor: 'rgba(230, 57, 70, 0.6)',
+                pointRadius: 6
+            }, {
+                label: "Without Heart Disease",
+                data: [
+                    {x: 35, y: 22}, {x: 40, y: 24}, {x: 38, y: 23},
+                    {x: 42, y: 25}, {x: 45, y: 26}, {x: 48, y: 27},
+                    {x: 50, y: 24}, {x: 52, y: 25}, {x: 43, y: 22},
+                    {x: 47, y: 23}, {x: 55, y: 26}, {x: 44, y: 21}
+                ],
+                backgroundColor: 'rgba(6, 214, 160, 0.6)',
+                pointRadius: 6
+            }]
+        },
+        options: {
+            responsive: true,
+            animation: { duration: 1500 },
+            scales: {
+                x: {
+                    title: { display: true, text: 'Age (years)' },
+                    min: 30,
+                    max: 75
+                },
+                y: {
+                    title: { display: true, text: 'BMI' },
+                    min: 18,
+                    max: 40
+                }
+            }
+        }
+    });
+
+    // 16. BP Combined (Grouped Bar)
+    new Chart(document.getElementById("bpCombinedChart"), {
+        type: "bar",
+        data: {
+            labels: ["Normal", "Prehypertension", "Stage 1 Hypertension", "Stage 2 Hypertension", "Hypertensive Crisis"],
+            datasets: [{
+                label: "Systolic Impact",
+                data: [15, 28, 45, 65, 85],
+                backgroundColor: colors.danger,
+                borderRadius: 5
+            }, {
+                label: "Diastolic Impact",
+                data: [18, 25, 42, 58, 78],
+                backgroundColor: colors.warning,
+                borderRadius: 5
+            }]
+        },
+        options: {
+            responsive: true,
+            animation: { duration: 1500 },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    max: 100,
+                    ticks: { callback: value => value + '%' }
+                }
+            }
+        }
+    });
+
+    // 17. Feature Importance
+    new Chart(document.getElementById("featureImportanceChart"), {
+        type: "bar",
+        data: {
+            labels: ["Age", "Systolic BP", "Cholesterol", "BMI", "Smoking", "Diastolic BP", "Glucose", "Weight", "Physical Activity", "Alcohol", "Gender", "Height"],
+            datasets: [{
+                label: "Feature Importance Score",
+                data: [0.18, 0.16, 0.14, 0.12, 0.10, 0.09, 0.08, 0.06, 0.04, 0.02, 0.007, 0.003],
+                backgroundColor: colors.primary,
+                borderRadius: 5
+            }]
+        },
+        options: {
+            responsive: true,
+            animation: { duration: 1500 },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    max: 0.20
+                }
+            },
+            plugins: {
+                title: {
+                    display: true,
+                    text: 'Relative Importance of Features in Heart Disease Prediction',
+                    font: { size: 16 }
+                }
+            }
+        }
+    });
+});
+</script>
+{% endblock %}

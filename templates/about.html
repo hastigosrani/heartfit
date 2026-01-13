@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+
+{% block title %}About - Heart Disease Prediction{% endblock %}
+
+{% block content %}
+<section class="about-section">
+    <div class="container">
+        <div class="page-header">
+            <h1>About HeartFit</h1>
+            <p>Advanced machine learning for cardiovascular risk assessment</p>
+        </div>
+
+        <div class="about-content">
+            <div class="about-card">
+                <h2>🎯 Project Overview</h2>
+                <p>HeartFit is an advanced machine learning application designed to predict cardiovascular disease risk using XGBoost algorithm. This project demonstrates the practical application of artificial intelligence in healthcare diagnostics.</p>
+            </div>
+
+            <div class="about-card">
+                <h2>🔬 Methodology</h2>
+                <h3>Data Collection & Preprocessing</h3>
+                <ul>
+                    <li><strong>Dataset Size:</strong> 70,000 patient records</li>
+                    <li><strong>Feature Engineering:</strong> Created BMI and other derived features</li>
+                    <li><strong>Quality Assurance:</strong> Rigorous validation and cross-checking</li>
+                </ul>
+
+                <h3>Model Development</h3>
+                <ul>
+                    <li><strong>Algorithm:</strong> XGBoost (Extreme Gradient Boosting)</li>
+                    <li><strong>Training Features:</strong> 12 key health indicators</li>
+                    <li><strong>Optimization:</strong> Hyperparameter tuning for best performance</li>
+                </ul>
+            </div>
+
+            <div class="about-card">
+                <h2>📊 Features Used</h2>
+                <div class="features-list">
+                    <div class="feature-item">
+                        <span class="feature-badge">Personal</span>
+                        <div>Age, Gender, Height, Weight</div>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-badge">Clinical</span>
+                        <div>Systolic BP, Diastolic BP, Cholesterol, Glucose</div>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-badge">Lifestyle</span>
+                        <div>Smoking, Alcohol Consumption, Physical Activity</div>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-badge">Derived</span>
+                        <div>BMI (Body Mass Index)</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="about-card">
+                <h2>⚡ Technology Stack</h2>
+                <div class="tech-grid">
+                    <div class="tech-item">
+                        <h4>Backend</h4>
+                        <p>Flask, Python</p>
+                    </div>
+                    <div class="tech-item">
+                        <h4>ML Framework</h4>
+                        <p>XGBoost, NumPy</p>
+                    </div>
+                    <div class="tech-item">
+                        <h4>Frontend</h4>
+                        <p>HTML5, CSS3, JavaScript</p>
+                    </div>
+                    <div class="tech-item">
+                        <h4>Visualization</h4>
+                        <p>Chart.js</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="about-card">
+                <h2>🎓 Educational Purpose</h2>
+                <p>This project is developed for educational and research purposes to demonstrate:</p>
+                <ul>
+                    <li>Application of machine learning in healthcare</li>
+                    <li>End-to-end ML project development</li>
+                    <li>Data preprocessing and feature engineering techniques</li>
+                    <li>Web application development with ML integration</li>
+                    <li>Responsible AI development practices</li>
+                </ul>
+            </div>
+
+            <div class="about-card warning-card">
+                <h2>⚕️ Important Notice</h2>
+                <p><strong>This tool is NOT a substitute for professional medical advice, diagnosis, or treatment.</strong></p>
+                <p>Always seek the advice of your physician or other qualified health provider with any questions you may have regarding a medical condition. Never disregard professional medical advice or delay in seeking it because of something you have read on this website.</p>
+            </div>
+
+            <div class="about-card">
+                <h2>📧 Contact & Feedback</h2>
+                <p>This project was developed as part of a machine learning coursework. For questions, suggestions, or collaboration opportunities, feel free to reach out.</p>
+                <div class="contact-buttons">
+                    <a href="/disclaimer" class="btn btn-secondary">Read Full Disclaimer</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
