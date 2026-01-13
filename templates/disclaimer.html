@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block title %}Medical Disclaimer{% endblock %}
+
+{% block content %}
+<section class="disclaimer-section">
+    <div class="container-small">
+        <div class="page-header">
+            <h1>Medical Disclaimer</h1>
+            <p>Important information about using this prediction tool</p>
+        </div>
+
+        <div class="disclaimer-content">
+            <div class="disclaimer-box warning">
+                <h2>⚕️ Not Medical Advice</h2>
+                <p>The information provided by HeartFit is for <strong>educational and informational purposes only</strong>. This tool does not provide medical advice, professional diagnosis, or treatment.</p>
+            </div>
+
+            <h3>Understanding the Limitations</h3>
+            <ul>
+                <li><strong>Educational Tool:</strong> This application is a machine learning project designed to demonstrate AI capabilities in healthcare prediction, not a clinical diagnostic tool.</li>
+                <li><strong>Not FDA Approved:</strong> This tool has not been evaluated or approved by any medical regulatory authority.</li>
+                <li><strong>No Substitute:</strong> Results should never replace consultation with qualified healthcare professionals.</li>
+                <li><strong>Model Limitations:</strong> Machine learning models have inherent limitations and may not account for all individual health factors.</li>
+            </ul>
+
+            <h3>What You Should Do</h3>
+            <div class="action-boxes">
+                <div class="action-box">
+                    <h4>✅ Do This</h4>
+                    <ul>
+                        <li>Consult with your doctor regularly</li>
+                        <li>Get professional medical screening</li>
+                        <li>Follow your healthcare provider's advice</li>
+                        <li>Maintain a healthy lifestyle</li>
+                        <li>Use this tool for educational purposes</li>
+                    </ul>
+                </div>
+                <div class="action-box">
+                    <h4>❌ Don't Do This</h4>
+                    <ul>
+                        <li>Make medical decisions based solely on this tool</li>
+                        <li>Ignore symptoms or delay seeking medical care</li>
+                        <li>Stop taking prescribed medications</li>
+                        <li>Self-diagnose based on the results</li>
+                        <li>Share medical decisions without consulting professionals</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>Seek Immediate Medical Attention If:</h3>
+            <div class="emergency-box">
+                <p><strong>🚨 Call emergency services immediately if you experience:</strong></p>
+                <ul>
+                    <li>Chest pain or discomfort</li>
+                    <li>Severe shortness of breath</li>
+                    <li>Pain spreading to arms, neck, jaw, or back</li>
+                    <li>Sudden weakness or numbness</li>
+                    <li>Difficulty speaking or confusion</li>
+                    <li>Severe dizziness or loss of consciousness</li>
+                </ul>
+            </div>
+
+            <h3>Data Privacy & Security</h3>
+            <p>Your health information entered into this application:</p>
+            <ul>
+                <li>Is processed locally and not stored in any database</li>
+                <li>Is not shared with third parties</li>
+                <li>Is used only for generating predictions during your session</li>
+                <li>Should still be treated as sensitive personal information</li>
+            </ul>
+
+            <h3>Accuracy & Reliability</h3>
+            <p>While our model is trained on a large dataset of 70,000 records:</p>
+            <ul>
+                <li>Individual predictions may not be accurate for every person</li>
+                <li>Many factors affecting heart health cannot be captured in a simple form</li>
+                <li>Medical conditions are complex and require comprehensive evaluation</li>
+                <li>The model's performance may vary across different populations</li>
+            </ul>
+
+            <div class="disclaimer-box info">
+                <h3>Questions or Concerns?</h3>
+                <p>If you have any health concerns or questions about your cardiovascular health, please contact your healthcare provider or call your local health services helpline.</p>
+            </div>
+
+            <h3>Acceptance of Terms</h3>
+            <p>By using this website and prediction tool, you acknowledge that you have read, understood, and agreed to this medical disclaimer. You understand that this tool is for educational purposes only and should not be used as a substitute for professional medical advice.</p>
+
+            <div class="disclaimer-footer">
+                <p><em>Last Updated: January 2025</em></p>
+                <a href="/" class="btn btn-primary">Return to Home</a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
